@@ -30,7 +30,8 @@ export function About({ onClose }: { onClose: () => void }) {
         <section className="about-sec credit">
           <h3>المطوّر</h3>
           <p className="made-by">صنع بواسطة <b>فاكر</b> <span className="mono">(Faker)</span></p>
-          <p className="muted">فكرة المشروع وتوجيهه واختباره: فاكر، وبُني بمساعدة Claude Code.</p>
+          <p className="muted">فكرة المشروع وتوجيهه واختباره: فاكر، وبُني بمساعدة أدوات الذكاء الاصطناعي.</p>
+          <p className="muted" dir="ltr" lang="en">Idea, direction and testing by Faker. Built with the help of AI tools.</p>
         </section>
 
         <section className="about-sec">

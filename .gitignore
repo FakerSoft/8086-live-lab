@@ -18,7 +18,6 @@ reply.md
 .env
 .env.*
 *.local
-.claude/
 .vercel/
 
 # test & screenshot artefacts

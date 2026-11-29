@@ -19,9 +19,9 @@
 
 **فاكر (Faker)**: صاحب المشروع ومطوّره.
 
-فكرة المشروع وتوجيهه واختباره: فاكر، وبُني بمساعدة Claude Code.
+فكرة المشروع وتوجيهه واختباره: فاكر، وبُني بمساعدة أدوات الذكاء الاصطناعي.
 <br>
-*Project idea, direction and testing: Faker. Built with the help of Claude Code.*
+*Idea, direction and testing by Faker. Built with the help of AI tools.*
 
 ---
 
