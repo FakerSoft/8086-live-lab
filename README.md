@@ -5,6 +5,9 @@
 **ادخل إلى داخل المعالج 8086 وشاهد كل تعليمة تمر عبر الوحدات، بتًا بتًا.**
 <br>
 **Step inside the Intel 8086 and watch every instruction travel through the CPU, bit by bit.**
+<br><br>
+
+**▶️ جرّبه مباشرة · Live demo: [fakersoft.github.io/8086-live-lab](https://fakersoft.github.io/8086-live-lab/)**
 
 ![مختبر 8086 حي](docs/screenshots/desktop.png)
 
