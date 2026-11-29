@@ -1,0 +1,55 @@
+{
+  "name": "8086-live-lab",
+  "version": "1.0.0",
+  "description": "مختبر 8086 حي: محاكي تفاعلي لمعالج Intel 8086 من الداخل لتعليم طلاب علوم الحاسوب · An interactive inside-the-CPU Intel 8086 simulator for teaching",
+  "author": "Faker (فاكر)",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "keywords": [
+    "8086",
+    "x86",
+    "assembly",
+    "simulator",
+    "education",
+    "microprocessor",
+    "arabic"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev:lan": "vite --host 0.0.0.0",
+    "shots": "node scripts/readme-shots.mjs"
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/lint": "^6.9.8",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.2",
+    "@fontsource/cairo": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@lezer/highlight": "^1.2.5",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "framer-motion": "^14.14.0",
+    "lz-string": "^1.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "playwright": "^1.65.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

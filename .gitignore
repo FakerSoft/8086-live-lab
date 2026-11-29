@@ -1,0 +1,40 @@
+# dependencies & build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# lecture material: never commit (PDFs, extracted text, images from lectures)
+*.pdf
+lectures/
+*lecture*.txt
+*lecture*.png
+*lecture*.jpg
+
+# private working notes
+PLAN.md
+reply.md
+
+# secrets & local settings
+.env
+.env.*
+*.local
+.claude/
+.vercel/
+
+# test & screenshot artefacts
+shots/
+test-results/
+playwright-report/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# private notes / future plans
+next-layers.txt
+
+# private: original sources text
+sources-with-name.md

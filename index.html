@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B1220" />
+    <meta name="description" content="مختبر 8086 حي: محاكي تفاعلي لمعالج Intel 8086 من الداخل لتعليم طلاب علوم الحاسوب." />
+    <title>مختبر 8086 حي · 8086 Live Lab</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='5' y='7' width='30' height='26' rx='5' fill='%23111827' stroke='%2338BDF8' stroke-width='2'/%3E%3Ctext x='20' y='24' text-anchor='middle' font-size='10' font-family='monospace' font-weight='700' fill='%2338BDF8'%3E86%3C/text%3E%3C/svg%3E" />
+    <style>
+      html, body { background: #0B1220; margin: 0; }
+      #boot { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #0B1220; transition: opacity .6s cubic-bezier(.22,1,.36,1), visibility .6s; }
+      #boot.done { opacity: 0; visibility: hidden; }
+      #boot .chip { width: 84px; height: 64px; border-radius: 12px; border: 1.5px solid #38BDF8; position: relative; box-shadow: 0 0 40px rgba(56,189,248,.25); animation: breathe 1.6s ease-in-out infinite; }
+      #boot .chip::before, #boot .chip::after { content: ''; position: absolute; left: 10px; right: 10px; height: 8px; background: repeating-linear-gradient(90deg, #475569 0 4px, transparent 4px 10px); }
+      #boot .chip::before { top: -10px; } #boot .chip::after { bottom: -10px; }
+      #boot .bar { position: absolute; inset: 22px 14px; border-radius: 4px; background: linear-gradient(90deg, transparent, #38BDF8, transparent); background-size: 200% 100%; animation: scan 1.2s linear infinite; opacity: .55; }
+      #boot p { margin-top: 28px; color: #94A3B8; font: 500 14px system-ui, sans-serif; letter-spacing: .5px; text-align: center; }
+      @keyframes breathe { 50% { box-shadow: 0 0 60px rgba(56,189,248,.45); } }
+      @keyframes scan { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+    </style>
+  </head>
+  <body>
+    <div id="boot"><div><div class="chip"><div class="bar"></div></div><p>يجري تشغيل المعالج…</p></div></div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
