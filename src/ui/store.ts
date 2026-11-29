@@ -38,6 +38,8 @@ class Lab {
   narrate = false;
   toast: { text: string; id: number } | null = null;
   view3d = false;
+  /** lab-bench view: logic analyzer (and, next, the breadboard) */
+  bench = false;
   /** last error-free program actually loaded */
   loadedSource = '';
   private listeners = new Set<() => void>();
@@ -231,7 +233,8 @@ class Lab {
   editReg(name: string, v: number) { this.stop(); this.m.pokeReg(name, v); this.precompute(); this.emit(); }
   editFlag(f: Parameters<Machine['pokeFlag']>[0], v: 0 | 1) { this.stop(); this.m.pokeFlag(f, v); this.precompute(); this.emit(); }
   setMicroscope(v: boolean) { this.microscope = v; this.emit(); }
-  setView3d(v: boolean) { this.view3d = v; this.emit(); }
+  setView3d(v: boolean) { this.view3d = v; this.bench = false; this.emit(); }
+  setBench(v: boolean) { this.bench = v; this.emit(); }
   setMode(m: Mode) { this.stop(); this.mode = m; this.askPredict = false; this.predictOk = false; if (m === 'predict') this.predictStats = { right: 0, total: 0 }; this.emit(); }
   /** called by the predict card after the student answered */
   answerPredict(correct: boolean) { this.predictStats.total++; if (correct) this.predictStats.right++; this.emit(); }

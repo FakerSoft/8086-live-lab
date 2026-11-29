@@ -9,6 +9,7 @@ import '@fontsource/jetbrains-mono/700.css';
 import './styles.css';
 import './features.css';
 import './phase4.css';
+import './bench/bench.css';
 import App from './App';
 import { lab } from './ui/store';
 import { sourceFromUrl } from './ui/share';

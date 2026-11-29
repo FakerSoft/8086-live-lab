@@ -17,6 +17,8 @@ import { ExamView } from './ui/Exam';
 import { LessonBar, CompareView } from './ui/Modes';
 import { LaserPointer, Toast, exitPresent, enterPresent } from './ui/Present';
 import { useRecorder, stopRecording } from './ui/recorder';
+import { ViewSwitch } from './ui/ViewSwitch';
+import { BenchView } from './bench/BenchView';
 
 const Scene3D = lazy(() => import('./three/Scene3D'));
 const Intro = lazy(() => import('./three/Intro'));
@@ -66,10 +68,7 @@ function ViewToolbar() {
   const can = canMicroscope(L.record);
   return (
     <div className="view-toolbar">
-      <div className="seg" role="radiogroup" aria-label="طريقة العرض">
-        <button role="radio" aria-checked={!L.view3d} className={!L.view3d ? 'on' : ''} onClick={() => lab.setView3d(false)} title="مخطط ثنائي الأبعاد (D)">2D</button>
-        <button role="radio" aria-checked={L.view3d} className={L.view3d ? 'on' : ''} onClick={() => lab.setView3d(true)} title="مجسّم ثلاثي الأبعاد (D)">3D</button>
-      </div>
+      <ViewSwitch />
       <button className={`btn ghost micro-btn ${can ? 'ready' : ''}`} disabled={!can} onClick={() => lab.setMicroscope(true)}
         title={can ? 'افتح مجهر البتات (M)' : 'المجهر متاح بعد ADD و ADC و SUB و SBB و CMP و INC و DEC و NEG'}>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="10" cy="10" r="6" /><path d="M14.5 14.5L20 20M10 7v6M7 10h6" /></svg>
@@ -101,6 +100,7 @@ export default function App() {
       else if (k === 'p') lab.togglePlay();
       else if (k === 'r') lab.reset();
       else if (k === 'd') lab.setView3d(!lab.view3d);
+      else if (k === 'b') lab.setBench(!lab.bench);
       else if (k === 'm') { if (lab.microscope) lab.setMicroscope(false); else if (canMicroscope(lab.record)) lab.setMicroscope(true); }
     };
     window.addEventListener('keydown', onKey);
@@ -122,7 +122,7 @@ export default function App() {
         {!L.present && <Header compact={compact} />}
         {L.mode === 'lessons' && <LessonBar />}
         {L.mode === 'predict' && <PredictStrip />}
-        {compact ? (
+        {L.bench ? <BenchView compact={compact} /> : compact ? (
           <>
             <nav className="tabbar" role="tablist" aria-label="اللوحات">
               {TABS.map((t) => (
